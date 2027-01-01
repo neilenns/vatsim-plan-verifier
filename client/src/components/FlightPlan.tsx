@@ -246,8 +246,7 @@ const FlightPlan = (props: FlightPlanProps) => {
                         cursor: "pointer",
                         display: "-webkit-box",
                         overflow: "hidden",
-                        WebkitBoxOrient: "vertical",
-                        WebkitLineClamp: 2,
+                        lineClamp: 2,
                       }}
                     >
                       {flightPlan.cleanedRemarks}
