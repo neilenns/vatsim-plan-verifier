@@ -29,6 +29,7 @@ import { SettingsDialog } from "../components/SettingsDialog";
 import VatsimFlightPlans from "../components/VatsimFlightPlans";
 import { AirportFlow } from "../interfaces/ISIDInformation.mts";
 import { putUserInfo } from "../services/user.mts";
+import { getAccessToken } from "../services/getAccessToken.mts";
 import { useRecoilState } from "recoil";
 import { flowState, mutedState } from "../context/atoms";
 
@@ -48,7 +49,7 @@ const Verifier = () => {
 
     // Save it back to the database so when users log in elsewhere it
     // remembers the theme.
-    const token = await getAccessTokenSilently();
+    const token = await getAccessToken(getAccessTokenSilently);
     await putUserInfo(token, {
       colorMode,
     });

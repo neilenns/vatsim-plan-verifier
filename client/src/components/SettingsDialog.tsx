@@ -10,6 +10,7 @@ import {
   userInfoState,
 } from "../context/atoms";
 import { putUserInfo } from "../services/user.mts";
+import { getAccessToken } from "../services/getAccessToken.mts";
 
 interface SettingsDialogProps {
   open: boolean;
@@ -33,7 +34,7 @@ export const SettingsDialog = (props: SettingsDialogProps) => {
     async (event: React.ChangeEvent<HTMLInputElement>) => {
       setSortByCreatedAt(event.target.checked);
 
-      const token = await getAccessTokenSilently();
+      const token = await getAccessToken(getAccessTokenSilently);
       await putUserInfo(token, {
         sortByCreatedAt: event.target.checked,
       });
@@ -45,7 +46,7 @@ export const SettingsDialog = (props: SettingsDialogProps) => {
     async (event: React.ChangeEvent<HTMLInputElement>) => {
       setAutoHideImported(event.target.checked);
 
-      const token = await getAccessTokenSilently();
+      const token = await getAccessToken(getAccessTokenSilently);
       await putUserInfo(token, {
         autoHideImported: event.target.checked,
       });
@@ -57,7 +58,7 @@ export const SettingsDialog = (props: SettingsDialogProps) => {
     async (event: React.ChangeEvent<HTMLInputElement>) => {
       setStreamingMode(event.target.checked);
 
-      const token = await getAccessTokenSilently();
+      const token = await getAccessToken(getAccessTokenSilently);
       await putUserInfo(token, {
         streamingMode: event.target.checked,
       });
@@ -69,7 +70,7 @@ export const SettingsDialog = (props: SettingsDialogProps) => {
     async (event: React.ChangeEvent<HTMLInputElement>) => {
       setHideInformational(event.target.checked);
 
-      const token = await getAccessTokenSilently();
+      const token = await getAccessToken(getAccessTokenSilently);
       await putUserInfo(token, {
         hideInformational: event.target.checked,
       });
