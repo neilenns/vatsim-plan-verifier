@@ -17,6 +17,7 @@ import { useAudio } from "../hooks/useAudio";
 import { useVatsim } from "../hooks/useVatsim.mts";
 import { IVatsimFlightPlan, ImportState } from "../interfaces/IVatsimFlightPlan.mts";
 import { importFlightPlan } from "../services/flightPlan.mts";
+import { getAccessToken } from "../services/getAccessToken.mts";
 import { getColorByStatus } from "../utils/vatsim.mts";
 
 const logger = debug("plan-verifier:vatsimFlightPlans");
@@ -198,7 +199,7 @@ const VatsimFlightPlans = () => {
 
     logger(`Importing flight plan ${callsign}`);
     setIsImporting(true);
-    const token = await getAccessTokenSilently();
+    const token = await getAccessToken(getAccessTokenSilently);
     importFlightPlan(token, callsign)
       .then((result) => {
         if (!result) return;

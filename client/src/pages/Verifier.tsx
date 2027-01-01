@@ -29,8 +29,17 @@ import { SettingsDialog } from "../components/SettingsDialog";
 import VatsimFlightPlans from "../components/VatsimFlightPlans";
 import { AirportFlow } from "../interfaces/ISIDInformation.mts";
 import { putUserInfo } from "../services/user.mts";
+import { getAccessToken } from "../services/getAccessToken.mts";
 import { useRecoilState } from "recoil";
 import { flowState, mutedState } from "../context/atoms";
+
+const airportFlows: Partial<Record<string, AirportFlow>> = {
+  [AirportFlow.Unknown]: AirportFlow.Unknown,
+  [AirportFlow.North]: AirportFlow.North,
+  [AirportFlow.South]: AirportFlow.South,
+  [AirportFlow.East]: AirportFlow.East,
+  [AirportFlow.West]: AirportFlow.West,
+};
 
 const Verifier = () => {
   const { mode, setMode } = useColorScheme();
@@ -48,7 +57,7 @@ const Verifier = () => {
 
     // Save it back to the database so when users log in elsewhere it
     // remembers the theme.
-    const token = await getAccessTokenSilently();
+    const token = await getAccessToken(getAccessTokenSilently);
     await putUserInfo(token, {
       colorMode,
     });
@@ -58,8 +67,9 @@ const Verifier = () => {
     setMuted(!muted);
   };
 
-  const onFlowChanged = (event: SelectChangeEvent) => {
-    setFlow(event.target.value as AirportFlow);
+  const onFlowChanged = (event: SelectChangeEvent<AirportFlow>) => {
+    const selectedFlow = airportFlows[event.target.value];
+    if (selectedFlow) setFlow(selectedFlow);
   };
 
   const onNewClick = () => {
@@ -85,18 +95,18 @@ const Verifier = () => {
           </Typography>
           <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
             <InputLabel id="airport-flow-label">Flow</InputLabel>
-            <Select
+            <Select<AirportFlow>
               labelId="airport-flow-label"
               id="airport-flow"
               value={flow}
               label="Flow"
               onChange={onFlowChanged}
             >
-              <MenuItem value={"UNKNOWN"}>Unknown</MenuItem>
-              <MenuItem value={"NORTH"}>North</MenuItem>
-              <MenuItem value={"SOUTH"}>South</MenuItem>
-              <MenuItem value={"EAST"}>East</MenuItem>
-              <MenuItem value={"WEST"}>West</MenuItem>
+              <MenuItem value={AirportFlow.Unknown}>Unknown</MenuItem>
+              <MenuItem value={AirportFlow.North}>North</MenuItem>
+              <MenuItem value={AirportFlow.South}>South</MenuItem>
+              <MenuItem value={AirportFlow.East}>East</MenuItem>
+              <MenuItem value={AirportFlow.West}>West</MenuItem>
             </Select>
           </FormControl>
           <IconButton onClick={onSettingsClick}>

@@ -10,6 +10,7 @@ import {
   userInfoState,
 } from "../context/atoms";
 import { getUserInfo } from "../services/user.mts";
+import { getAccessToken } from "../services/getAccessToken.mts";
 import ErrorDisplay from "./ErrorDisplay";
 import { PageLoader } from "./PageLoader";
 
@@ -47,7 +48,7 @@ export const AuthenticationGuard = ({ role, component: Component }: Authenticati
         return;
       }
 
-      const token = await getAccessTokenSilently();
+      const token = await getAccessToken(getAccessTokenSilently);
       const incomingUserInfo = await getUserInfo(token, user?.sub);
 
       if (!incomingUserInfo) {
